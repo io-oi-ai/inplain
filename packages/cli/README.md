@@ -1,5 +1,11 @@
 # @inplain/cli
 
+[![Inplain MCP server](https://glama.ai/mcp/servers/io-oi-ai/inplain/badges/score.svg)](https://glama.ai/mcp/servers/io-oi-ai/inplain)
+
+The CLI and local (stdio) MCP server for **[Inplain](https://inplain.app)**
+(formerly Plain) · MCP setup: [inplain.app/mcp](https://inplain.app/mcp) ·
+free HTML → link tool: [inplain.app/html-to-url](https://inplain.app/html-to-url)
+
 Generate presentations, reports, and dashboards from the command line — or hand
 the whole thing to an AI agent over MCP.
 
@@ -9,19 +15,22 @@ export ANTHROPIC_API_KEY=sk-...
 plain generate "Q3 board update" --as deck -o out.html
 ```
 
-Part of [Plain](https://github.com/io-oi-ai/inplain) — an office suite whose
+Part of [Inplain](https://github.com/io-oi-ai/inplain) — an office suite whose
 source files are plain text, so agents can read and edit them.
 
 ## MCP server
 
-The main reason to install this. One command wires Plain into your AI tools:
+The main reason to install this. One command wires Inplain into your AI tools:
 
 ```bash
 plain install              # Claude Code, Cursor, VS Code — idempotent
 plain install --dry-run    # see what it would write first
 ```
 
-It also installs a Plain agent skill to `~/.claude/skills/plain/`.
+It also installs an Inplain agent skill to `~/.claude/skills/plain/`.
+
+Or run it without a global install: `pnpm dlx @inplain/cli mcp` (or
+`npx -y @inplain/cli mcp`). It speaks MCP over stdio.
 
 To configure by hand, add to `~/.claude.json`:
 
@@ -49,7 +58,7 @@ export ANTHROPIC_API_KEY=sk-...
 # or OPENAI_API_KEY / GOOGLE_GENERATIVE_AI_API_KEY / MOONSHOT_API_KEY / DEEPSEEK_API_KEY
 ```
 
-Tokens bill to your provider account and nothing routes through Plain's
+Tokens bill to your provider account and nothing routes through Inplain's
 servers. For a fully offline setup:
 
 ```bash
@@ -81,7 +90,7 @@ plain mcp                                     # run the MCP server
 plain config                                  # show resolved configuration
 ```
 
-Needs `plain login` — these talk to Plain Cloud:
+Needs `plain login` — these talk to the hosted Inplain service:
 
 ```bash
 plain ls | push | pull | rm      # workspace sync
@@ -119,7 +128,7 @@ plain generate "three-sentence product intro" --as deck \
 Environment variables always win over the file: `PLAIN_API_KEY`,
 `PLAIN_GATEWAY_URL`, `PLAIN_AGENT_ID`.
 
-Point `gatewayUrl` at your own deployment to use a self-hosted Plain instance.
+Point `gatewayUrl` at your own deployment to use a self-hosted Inplain instance.
 
 ## Tests
 

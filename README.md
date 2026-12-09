@@ -1,8 +1,14 @@
-# Plain
+# Inplain
+
+[![Inplain MCP server](https://glama.ai/mcp/servers/io-oi-ai/inplain/badges/score.svg)](https://glama.ai/mcp/servers/io-oi-ai/inplain)
 
 **Presentations, reports, and dashboards your AI agent can actually make.**
 
-Plain turns one sentence into a finished artifact — a deck, a long-form doc, or
+Homepage: **[inplain.app](https://inplain.app)** ·
+MCP server: [inplain.app/mcp](https://inplain.app/mcp) ·
+Free HTML → link tool: [inplain.app/html-to-url](https://inplain.app/html-to-url)
+
+Inplain (formerly Plain) turns one sentence into a finished artifact — a deck, a long-form doc, or
 a data dashboard — rendered as a self-contained web page. It ships as a CLI and
 an [MCP](https://modelcontextprotocol.io) server, so Claude Code, Cursor, or any
 MCP-aware agent can produce one mid-task and hand back the result.
@@ -28,7 +34,7 @@ Agents are good at deciding *what* a document should say. They're bad at
 producing the document — most tooling makes them emit a `.pptx` blob they can't
 inspect, or raw HTML they can't reliably edit later.
 
-Plain's artifacts are **plain text in, web page out**:
+Inplain's artifacts are **plain text in, web page out**:
 
 - **Source is text** — Markdown, CSV, a small DSL. An LLM can edit it precisely
   with a JSON Patch instead of regenerating the whole thing.
@@ -46,11 +52,12 @@ One model, three expressions:
 
 ## Use it
 
-**As an MCP server** — what most people want:
+**As an MCP server** — what most people want. It's a local stdio server:
 
 ```bash
 plain install          # writes config for Claude Code / Cursor / VS Code
 plain mcp              # or run it in the foreground to debug
+pnpm dlx @inplain/cli mcp   # no global install: run the npm package directly
 ```
 
 **Manual MCP config** — the same entry `plain install` writes. Add it to
