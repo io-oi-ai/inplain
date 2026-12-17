@@ -1,6 +1,7 @@
 # Inplain
 
 [![Inplain MCP server](https://glama.ai/mcp/servers/io-oi-ai/inplain/badges/score.svg)](https://glama.ai/mcp/servers/io-oi-ai/inplain)
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to/)
 
 **Presentations, reports, and dashboards your AI agent can actually make.**
 
